@@ -1,0 +1,37 @@
+body{
+background-color: rbg(162, 227, 175);
+min-height: 100vh; /*altura*/
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.painel{
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+  padding 20px;
+  border-radius: 10px;
+  border: 2px solid color green;
+  box-shadow: 0px 4px 10px;
+  max-width: 600px;
+}
+
+#dogimg{
+    width: 90%;
+    object-fit: cover;
+    border-radius: 15;
+    box-shadow: 0px 4px 10px color gray;
+
+}
+
+button{
+    background-color: green;
+    color: white;
+    border: white;
+    border: none;
+    padding: 4px;
+    border-radius: 5px;
+    width: 80px;
+}

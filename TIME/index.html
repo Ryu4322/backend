@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projeto Formando Cidadãos Através do Esporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    <!--PEGUEI GIT-->
+    :root{
+      --bg:hwb(0 1% 8% / 0.863); --bg-2:#0d460f; --card:#045804; --soft:#045804; --accent:#12af27; --text:#e8eefc; --muted:#9fb0d9; --danger:#ff5577;
+      --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Open Sans','Helvetica Neue',sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg-2));color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px,92vw);margin:auto}
+    <!--PEGUEI GIT-->
+
+    /* NAVBAR */
+    .nav{position:sticky;top:0;z-index:99;background:rgba(11,15,26,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .badge{width:42px;height:42px;border-radius:12px;background:conic-gradient(from 45deg at 50% 50%, #00e0a4, #15a3ff, #8a6cff, #00e0a4);box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+    .menu{display:flex;gap:16px;flex-wrap:wrap}
+    .menu a{padding:10px 14px;border-radius:12px;color:var(--muted)}
+    .menu a:hover,.menu a.active{background:var(--soft);color:var(--text)}
+    .cta{display:flex;gap:10px}
+    .btn{border:0;border-radius:14px;padding:10px 16px;font-weight:600;cursor:pointer}
+    .btn-accent{background:var(--accent);color:#061014;box-shadow:0 8px 18px rgba(0,224,164,.3)}
+    .btn-soft{background:var(--soft);color:var(--text)}
+<!--PEGUEI GIT-->
+    /* HERO */
+    .hero{padding:72px 0 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+    .title{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:.2em 0 .4em}
+    .subtitle{color:var(--muted)}
+    .hero-card{background:radial-gradient(1200px 500px at -10% 10%, rgba(0,224,164,.12), transparent 40%), var(--card);border:1px solid rgba(255,255,255,.06);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .mini{background:var(--soft);border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:14px;display:flex;align-items:center;gap:12px}
+    .mini i{font-style:normal;opacity:.8}
+<!--PEGUEI CODEPAN-->
+    /* SECTION */
+    section{padding:56px 0}
+    .section-title{font-size:clamp(22px,2.6vw,32px);margin:0 0 18px}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    @media(max-width:900px){.hero{grid-template-columns:1fr} .grid-4{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:700px){.grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card .pad{padding:16px}
+    .muted{color:var(--muted)}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px dashed rgba(255,255,255,.2);border-radius:99px;font-size:12px;color:var(--muted)}
+<!--PEGUEI CODE-->
+    /* HISTÓRIA */
+    .timeline{position:relative;padding-left:22px}
+    .timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(#2a3555,transparent)}
+    .tl-item{position:relative;margin:16px 0;padding-left:10px}
+    .tl-item::before{content:"";position:absolute;left:-2px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+    /* TROFÉUS */
+    .trophy{display:flex;align-items:center;gap:14px}
+    .trophy svg{width:34px;height:34px}
+
+    /* ELENCO */
+    .player{display:grid;grid-template-columns:80px 1fr;gap:14px;align-items:center}
+    .player img{width:80px;height:80px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,.1)}
+
+    /* LOJA */
+    .store-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .input{background:var(--soft);border:1px solid rgba(255,255,255,.08);color:var(--text);padding:10px 12px;border-radius:12px}
+    .product{display:flex;flex-direction:column}
+    .product .img-wrap{aspect-ratio: 4/3;background:linear-gradient(120deg,#16213f,#0e1427);display:flex;align-items:center;justify-content:center}
+    .product .img-wrap img{max-height:100%}
+    .price{font-weight:700}
+
+    /* CARRINHO */
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;right:-6px;top:-6px;background:var(--danger);color:#fff;border-radius:999px;font-size:12px;min-width:18px;line-height:18px;text-align:center;padding:0 6px}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:999}
+    .modal.active{display:flex}
+    .modal .box{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:var(--shadow);width:min(820px,92vw)}
+    .modal header,.modal footer{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between}
+    .modal footer{border-top:1px solid rgba(255,255,255,.08);border-bottom:0}
+    .modal .content{padding:10px 16px;max-height:62vh;overflow:auto}
+    .cart-item{display:grid;grid-template-columns:72px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+    .cart-item img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:28px;height:28px;border-radius:8px;border:0;background:var(--soft);color:var(--text);cursor:pointer}
+
+    /* CONTATO */
+    form .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    form .row .full{grid-column:1 / -1}
+    form input, form textarea{width:100%;background:var(--soft);border:1px solid rgba(255,255,255,.08);color:var(--text);padding:12px 14px;border-radius:12px}
+    form textarea{min-height:120px;resize:vertical}
+
+    /* RODAPÉ */
+    footer.site{padding:30px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <div>NOVA FUTSAL</div>
+      </div>
+      <div class="menu">
+        <a href="#inicio" class="active">Início</a>
+        <a href="#historia">História</a>
+        <a href="#trofeus">Troféus</a>
+        <a href="jornal">Jornal</a>
+        <a href="#loja">Loja</a>
+        <a href="#patrocinio">Patrocínio</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="cta">
+        <button class="btn btn-soft" id="toggle-theme">Tema</button>
+        <button class="btn btn-accent cart-btn" id="open-cart">Carrinho <span class="cart-count" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero container">
+    <div>
+      <span class="tag">NOVA FUTSAL • Inclusão social • Base forte • Profissonal</span>
+      <h1 class="title">NOVA LONDRINA FUTSAL</h1>
+      <p class="subtitle">Esporte que transforma vidas. Futebol Profissonal, Futebol de base, categorias sub-9 a sub-17, foco em disciplina, educação e espírito de equipe.</p>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <a class="btn btn-accent" href="#loja">Comprar Camisas</a>
+        <a class="btn btn-soft" href="#patrocinio">Seja Patrocinador</a>
+      </div>
+      <div class="hero-grid">
+        <div class="mini"><strong>+250</strong> atletas atendidos<i>desde 2018</i></div>
+        <div class="mini"><strong>12</strong> títulos regionais<i>categorias de base</i></div>
+        <div class="mini"><strong>3</strong> escolinhas<i>parcerias ativas</i></div>
+        <div class="mini"><strong>100%</strong> bolsa social<i>para baixa renda</i></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="Banner acessórios eletrônicos moderno  colorido.png" alt="Time em campo" onerror="this.src='https://picsum.photos/seed/futebol/900/620'">
+      <div class="muted" style="margin-top:10px">Nova Futsal No Paranaense De Futsal 2026</div>
+    </div>
+  </header>
+
+  <!-- HISTÓRIA -->
+  <section id="historia">
+    <div class="container">
+      <h2 class="section-title">Nossa História</h2>
+      <div class="card">
+        <div class="pad">
+          <p>Fundado em 1999, o <strong>Projeto Formando Cidadãos</strong> Fundado em 2025, <strong> Nova Futsal</strong>  nasceu com o objetivo de transformar o esporte em um espaço de oportunidade e crescimento para jovens talentos. Mais do que formar atletas, nossa missão sempre foi formar cidadãos conscientes, disciplinados e preparados para a vida.
+
+Com treinos dedicados, apoio pedagógico e incentivo à convivência em equipe, o projeto rapidamente ganhou reconhecimento na comunidade. Ao longo dos anos, conquistamos não apenas vitórias em quadra, mas também histórias de superação e amizade que refletem o verdadeiro espírito do futsal.
+
+Hoje, o Nova Futsal segue crescendo e levando o nome da nossa cidade para campeonatos regionais e estaduais, mantendo viva a paixão pelo esporte e o compromisso com o futuro de cada jovem que veste nossa camisa..</p>
+          <div class="timeline">
+            <div class="tl-item"><strong>2002</strong> – Fundação do projeto e primeira turma Sub-11.</div>
+            <div class="tl-item"><strong>2019</strong> – Parceria com escolas municipais e criação do Sub-13.</div>
+            <div class="tl-item"><strong>2011</strong> – Primeiro título regional Sub-15 e inauguração do nosso centro de treinamento.</div>
+            <div class="tl-item"><strong>2023</strong> – Lançamento da loja oficial e programa de bolsas integrais.</div>
+            <div class="tl-item"><strong>2024</strong> – Categoria feminina Sub-13 e ampliação do atendimento comunitário.</div>
+            <div class="tl-item"><strong>2025</strong> – Categoria Profissonal Oficial No Paranaense De Futsal</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TROFÉUS -->
+  <section id="trofeus">
+    <div class="container">
+      <h2 class="section-title">Troféus & Conquistas</h2>
+      <div class="grid grid-3">
+        <div class="card"><div class="pad trophy">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a1 1 0 0 0-1 1v2a5 5 0 0 0 5 5h.28A6 6 0 0 0 11 15.9V18H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.1A6 6 0 0 0 15.72 13H16a5 5 0 0 0 5-5V6a1 1 0 0 0-1-1h-2V3a1 1 0 1 0-2 0v2H8V3a1 1 0 1 0-2 0v2H4Zm0 2h2v2a3 3 0 0 1-2-2Zm16 0a3 3 0 0 1-2 2V7h2Z"/></svg>
+          <div>
+            <strong>Campeão Joren</strong>
+            <div class="muted">Campeão 2023</div>
+          </div>
+        </div></div>
+        <div class="card"><div class="pad trophy">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a1 1 0 0 0-1 1v2a5 5 0 0 0 5 5h.28A6 6 0 0 0 11 15.9V18H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.1A6 6 0 0 0 15.72 13H16a5 5 0 0 0 5-5V6a1 1 0 0 0-1-1h-2V3a1 1 0 1 0-2 0v2H8V3a1 1 0 1 0-2 0v2H4Zm0 2h2v2a3 3 0 0 1-2-2Zm16 0a3 3 0 0 1-2 2V7h2Z"/></svg>
+          <div>
+            <strong>Regional Rainha Da Noroeste</strong>
+            <div class="muted">Vice 2022</div>
+          </div>
+        </div></div>
+        <div class="card"><div class="pad trophy">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a1 1 0 0 0-1 1v2a5 5 0 0 0 5 5h.28A6 6 0 0 0 11 15.9V18H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.1A6 6 0 0 0 15.72 13H16a5 5 0 0 0 5-5V6a1 1 0 0 0-1-1h-2V3a1 1 0 1 0-2 0v2H8V3a1 1 0 1 0-2 0v2H4Zm0 2h2v2a3 3 0 0 1-2-2Zm16 0a3 3 0 0 1-2 2V7h2Z"/></svg>
+          <div>
+            <strong>Circuito Base Sub-17</strong>
+            <div class="muted">1º lugar 2023</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LOJA -->
+  <section id="loja">
+    <div class="container">
+      <h2 class="section-title">Loja Oficial</h2>
+      <div class="store-controls">
+        <input id="search" class="input" placeholder="Buscar produto..." />
+        <select id="sort" class="input">
+          <option value="default">Ordenar</option>
+          <option value="asc">Preço: menor → maior</option>
+          <option value="desc">Preço: maior → menor</option>
+        </select>
+        <select id="category" class="input">
+          <option value="all">Todas categorias</option>
+          <option value="camisas">Camisas</option>
+          <option value="acessorios">Acessórios</option>
+          <option value="short">Short</option>
+          <option value="ingresso">Ingresso</option>
+        </select>
+      </div>
+      <div id="products" class="grid grid-4"></div>
+    </div>
+  </section>
+
+  <!-- PATROCÍNIO -->
+  <section id="patrocinio">
+    <div class="container">
+      <h2 class="section-title">Patrocinadores & Apoio</h2>
+      <div class="grid grid-4">
+        <div class="card"><div class="pad" style="text-align:center">
+          <img src="p1.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt1/200/60'">
+          <div class="muted" style="margin-top:8px">Patrocínio Master</div>
+        </div></div>
+        <div class="card"><div class="pad" style="text-align:center">
+          <img src="p2.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt2/200/60'">
+          <div class="muted" style="margin-top:8px">Apoiador Oficial</div>
+        </div></div>
+        <div class="card"><div class="pad" style="text-align:center">
+          <img src="p3.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Apoiador Oficial</div>
+        </div></div>
+        <div class="card"><div class="pad" style="text-align:center">
+          <img src="p4.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt4/200/60'">
+          <div class="muted" style="margin-top:8px">Apoio Esportivo</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p5.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Apoiador Oficial</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p6.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Empresa Parceira</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p7.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Patrocínio Master</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p8.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Patrocínio Master</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p9.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Patrocínio Master</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p10.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Apoio Esportivo</div>
+        </div></div>
+         <div class="card"><div class="pad" style="text-align:center">
+          <img src="p11.png" alt="Patrocinador" style="height:60px;margin:auto" onerror="this.src='https://picsum.photos/seed/pt3/200/60'">
+          <div class="muted" style="margin-top:8px">Apoiador Oficial</div>
+        </div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="pad">
+          <h3 style="margin-top:0">Seja um patrocinador</h3>
+          <p class="muted">Receba plano de cotas com exposição de marca em uniformes, redes sociais e eventos.</p>
+          <a href="#contato" class="btn btn-accent">Quero patrocinar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="container">
+      <h2 class="section-title">Contato</h2>
+      <div class="grid grid-2">
+        <div class="card"><div class="pad">
+          <form id="contact-form">
+            <div class="row">
+              <div><label>Nome<br><input required name="nome" placeholder="Seu nome"></label></div>
+              <div><label>E-mail<br><input required type="email" name="email" placeholder="voce@email.com"></label></div>
+              <div class="full"><label>Assunto<br><input name="assunto" placeholder="Assunto da mensagem"></label></div>
+              <div class="full"><label>Mensagem<br><textarea required name="mensagem" placeholder="Escreva sua mensagem..."></textarea></label></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="btn btn-accent" type="submit">Enviar</button>
+              <button class="btn btn-soft" type="reset">Limpar</button>
+            </div>
+            <div id="contact-ok" class="muted" style="display:none;margin-top:10px">Mensagem enviada! Entraremos em contato em breve.</div>
+          </form>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3 style="margin-top:0">Endereço & Redes</h3>
+          <p class="muted">Ginasio Arno Ravache – Nova Londrina / PR<br>Treinos: Seg–Sex 07h–21h</p>
+          <div class="grid grid-2">
+            <a class="card" href="#"><div class="pad">Instagram<br><span class="muted">@NovaFutsal</span></div></a>
+            <a class="card" href="#"><div class="pad">WhatsApp<br><span class="muted">(44) 9 0000-0000</span></div></a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <div>© <span id="year"></span> Nova Futsal — Todos os direitos reservados.</div>
+      <div class="muted">Uso de Codepen, bootstrap, github velloper</div>
+    </div>
+  </footer>
+
+  <!-- MODAL CARRINHO -->
+  <div class="modal" id="cart-modal" aria-hidden="true">
+    <div class="box">
+      <header>
+        <strong>Seu Carrinho</strong>
+        <button class="btn btn-soft" id="close-cart">Fechar</button>
+      </header>
+      <div class="content" id="cart-items"></div>
+      <footer>
+        <div>
+          <div class="muted">Total</div>
+          <div id="cart-total" style="font-weight:700;font-size:20px">R$ 0,00</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-soft" id="clear-cart">Limpar</button>
+          <button class="btn btn-accent" id="checkout">Finalizar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ======= Dados da Loja =======
+    const PRODUCTS = [
+      {id:1, nome:'Camisa Titular 25/26', preco:70.9, categoria:'camisas', img:'c1.png'},
+      {id:2, nome:'Camisa Reserva 25/26', preco:70.9, categoria:'camisas', img:'c2.png'},
+      {id:3, nome:'Camisa Goleiro 25/26', preco:100.0, categoria:'camisas', img:'c3.png'},
+      {id:4, nome:'Camisa Especial Polaco 25', preco:149.9, categoria:'camisas', img:'c4.png'},
+      {id:5, nome:'Short Titular 25/26', preco:39.9, categoria:'short', img:'s1.png'},
+      {id:6, nome:'Short Reserva 25/26', preco:39.9, categoria:'short', img:'s2.png'},
+      {id:7, nome:'Short Goleiro 25/26', preco:39.9, categoria:'short', img:'s4.png'},
+      {id:8, nome:'Short Edição Polaco 26', preco:50.0, categoria:'short', img:'s3.png'},
+      {id:9, nome:'Copo NF Verde', preco:9.99, categoria:'acessorios', img:'a2.png'},
+      {id:10, nome:'Bolsa NF', preco:120.0, categoria:'acessorios', img:'a3.png'},
+      {id:11, nome:'Fone NF', preco:50.0, categoria:'acessorios', img:'a4.png'},
+      {id:12, nome:'Copo Termico NF', preco:50.0, categoria:'acessorios', img:'a5.png'},
+      {id:13, nome:'Copo NF Vermelho', preco:9.99, categoria:'acessorios', img:'a1.png'},
+      {id:14, nome:'Ingresso Para o Jogo', preco:10.0, categoria:'ingresso', img:'ingresso.png'}
+    ];
+
+    // ======= Utilidades =======
+    const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+    const qs = s => document.querySelector(s);
+    const qsa = s => [...document.querySelectorAll(s)];
+
+    // ======= Tema =======
+    const themeBtn = qs('#toggle-theme');
+    themeBtn.addEventListener('click', ()=>{
+      const dark = document.documentElement.dataset.theme !== 'light';
+      if(dark){
+        document.documentElement.dataset.theme = 'light';
+        document.documentElement.style.setProperty('--bg','#f5f7ff');
+        document.documentElement.style.setProperty('--bg-2','#e9ecfb');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--soft','#f0f3ff');
+        document.documentElement.style.setProperty('--text','#0b1222');
+        document.documentElement.style.setProperty('--muted','#5a6580');
+      }else{
+        document.documentElement.dataset.theme = 'Normal';
+        document.documentElement.style.setProperty('--bg','hwb(0 1% 1% / 0.900)');
+        document.documentElement.style.setProperty('--bg-2','#0d460f');
+        document.documentElement.style.setProperty('--card','#045804');
+        document.documentElement.style.setProperty('--soft','#045804');
+        document.documentElement.style.setProperty('--text','#12af27');
+        document.documentElement.style.setProperty('--muted','#9fb0d');
+       
+      }
+      localStorage.setItem('theme', document.documentElement.dataset.theme);
+    });
+    (function(){
+      const saved = localStorage.getItem('theme');
+      if(saved){
+        document.documentElement.dataset.theme = saved;
+        themeBtn.click(); // toggle twice to apply vars correctly
+        themeBtn.click();
+      }
+    })();
+
+    // ======= Navbar Active =======
+    const links = qsa('.menu a');
+    const onScroll = () => {
+      const pos = window.scrollY + 120;
+      links.forEach(a=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(!el) return;
+        const within = pos >= el.offsetTop && pos < el.offsetTop + el.offsetHeight;
+        a.classList.toggle('active', within);
+      });
+    }
+    document.addEventListener('scroll', onScroll);
+
+    // ======= Render Produtos =======
+    const productsEl = qs('#products');
+    const renderProducts = (list) => {
+      productsEl.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'card product';
+        card.innerHTML = `
+          <div class="img-wrap"><img src="${p.img}" alt="${p.nome}" onerror="this.src='https://picsum.photos/seed/${p.id}/400/300'"></div>
+          <div class="pad">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+              <strong>${p.nome}</strong>
+              <span class="tag">${p.categoria}</span>
+            </div>
+            <div class="price">${brl(p.preco)}</div>
+            <button class="btn btn-accent" data-add="${p.id}">Adicionar</button>
+          </div>
+        `;
+        productsEl.appendChild(card);
+      });
+    }
+
+    // ======= Filtros =======
+    const state = { search:'', sort:'default', category:'all' };
+    const applyFilters = () => {
+      let list = PRODUCTS.filter(p => p.nome.toLowerCase().includes(state.search) && (state.category==='all' || p.categoria===state.category));
+      if(state.sort==='asc') list.sort((a,b)=>a.preco-b.preco);
+      if(state.sort==='desc') list.sort((a,b)=>b.preco-a.preco);
+      renderProducts(list);
+    }
+    qs('#search').addEventListener('input', e=>{ state.search = e.target.value.toLowerCase(); applyFilters(); });
+    qs('#sort').addEventListener('change', e=>{ state.sort = e.target.value; applyFilters(); });
+    qs('#category').addEventListener('change', e=>{ state.category = e.target.value; applyFilters(); });
+
+    // ======= Carrinho =======
+    const CART_KEY = 'fc_cart_v1';
+    const cart = {
+      items: JSON.parse(localStorage.getItem(CART_KEY) || '[]'),
+      save(){ localStorage.setItem(CART_KEY, JSON.stringify(this.items)); updateBadge(); },
+      add(id){ const item = this.items.find(i=>i.id===id); if(item) item.qty++; else this.items.push({id, qty:1}); this.save(); renderCart(); },
+      inc(id){ const it = this.items.find(i=>i.id===id); if(it){ it.qty++; this.save(); renderCart(); } },
+      dec(id){ const it = this.items.find(i=>i.id===id); if(it){ it.qty--; if(it.qty<=0) this.remove(id); this.save(); renderCart(); } },
+      remove(id){ this.items = this.items.filter(i=>i.id!==id); this.save(); renderCart(); },
+      clear(){ this.items = []; this.save(); renderCart(); },
+      total(){ return this.items.reduce((sum,i)=>{ const p = PRODUCTS.find(p=>p.id===i.id); return sum + (p?p.preco*i.qty:0); },0); }
+    }
+
+    const updateBadge = () => { qs('#cart-count').textContent = cart.items.reduce((s,i)=>s+i.qty,0); }
+
+    const cartItems = qs('#cart-items');
+    const renderCart = () => {
+      if(cart.items.length===0){ cartItems.innerHTML = '<p class="muted">Seu carrinho está vazio.</p>'; qs('#cart-total').textContent = brl(0); return; }
+      cartItems.innerHTML = '';
+      cart.items.forEach(i=>{
+        const p = PRODUCTS.find(p=>p.id===i.id);
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${p.img}" alt="${p.nome}" onerror="this.src='https://picsum.photos/seed/cart${p.id}/200/200'">
+          <div>
+            <div><strong>${p.nome}</strong></div>
+            <div class="muted">${brl(p.preco)} / un.</div>
+          </div>
+          <div class="qty">
+            <button data-dec="${p.id}">−</button>
+            <div>${i.qty}</div>
+            <button data-inc="${p.id}">+</button>
+          </div>
+          <div><strong>${brl(p.preco*i.qty)}</strong> <br><button class="btn btn-soft" data-rem="${p.id}">Remover</button></div>
+        `;
+        cartItems.appendChild(row);
+      });
+      qs('#cart-total').textContent = brl(cart.total());
+    }
+
+    document.addEventListener('click', e=>{
+      const add = e.target.closest('[data-add]'); if(add){ cart.add(Number(add.dataset.add)); }
+      const inc = e.target.closest('[data-inc]'); if(inc){ cart.inc(Number(inc.dataset.inc)); }
+      const dec = e.target.closest('[data-dec]'); if(dec){ cart.dec(Number(dec.dataset.dec)); }
+      const rem = e.target.closest('[data-rem]'); if(rem){ cart.remove(Number(rem.dataset.rem)); }
+    });
+
+    // ======= Modal =======
+    const modal = qs('#cart-modal');
+    const openCartBtn = qs('#open-cart');
+    const closeCartBtn = qs('#close-cart');
+    openCartBtn.addEventListener('click', ()=>{ modal.classList.add('active'); renderCart(); modal.setAttribute('aria-hidden','false'); });
+    closeCartBtn.addEventListener('click', ()=>{ modal.classList.remove('active'); modal.setAttribute('aria-hidden','true'); });
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeCartBtn.click(); });
+    qs('#clear-cart').addEventListener('click', ()=> cart.clear());
+    qs('#checkout').addEventListener('click', ()=>{
+      if(!cart.items.length) return alert('Seu carrinho está vazio.');
+      const resumo = cart.items.map(i=>{ const p = PRODUCTS.find(p=>p.id===i.id); return `${i.qty}x ${p.nome}`; }).join(', ');
+      const msg = encodeURIComponent(`Olá! Quero finalizar a compra: ${resumo}. Total: ${brl(cart.total())}`);
+      // Coloque seu número de WhatsApp abaixo:
+      const zap = '5544990000000';
+      window.open(`https://wa.me/${zap}?text=${msg}`, '_blank');
+    });
+
+    // ======= Contato =======
+    qs('#contact-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      qs('#contact-ok').style.display = 'block';
+      e.target.reset();
+    });
+
+    // ======= Inicialização =======
+    (function init(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+      applyFilters();
+      updateBadge();
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

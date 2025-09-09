@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fest Eventos e Turismo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #03154b;
+      color: white;
+      text-transform: uppercase;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #011032;
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      color: #ffc107;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+      font-size: 1.2em;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffc107;
+    }
+
+    section {
+      padding: 200px 20px;
+      max-width: 1200px;
+      margin: auto;
+      left: auto;
+    }
+
+    .titulo-secao {
+      font-size: 3em;
+      color: #fff;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .highlight {
+      background-color: #0e2c5f;
+      padding: 6px 14px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 3px 4px;
+      font-size: 1em;
+    }
+
+    .historia-container {
+
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .historia-texto {
+      flex: 1 1 500px;
+      font-size: 1.3em;
+    }
+
+    .historia-imagem {
+      flex: 1 1 400px;
+      text-align: center;
+    }
+
+    .historia-imagem img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 50%;
+      border: 8px solid #0e2c5f;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .legenda {
+      font-size: 0.9em;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .missao-visao-valores {
+      text-align: center;
+
+    }
+
+    .missao-visao-valores h2 {
+      font-size: 2.5em;
+      color: #ffc107;
+      margin-bottom: 20px;
+    }
+
+    .missao-visao-valores p, .missao-visao-valores ul {
+      font-size: 1.1em;
+      max-width: 900px;
+      margin: 0 auto 30px auto;
+      line-height: 1.8em;
+      text-transform: uppercase;
+    }
+
+    .mvv-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 40px;
+    }
+
+    .mvv-box {
+      max-width: 300px;
+    }
+
+    .mvv-box ul {
+      list-style: disc;
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    footer {
+      background-color: #011032;
+      text-align: center;
+      padding: 30px;
+      color: #ccc;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 800px) {
+      .historia-container, .mvv-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+   
+   
+   
+    .missao-visao-valores{
+      background-color: rgb(29, 28, 28);
+    padding-top: 50px;
+
+      
+    }
+    
+    
+    
+    
+  </style>
+</head>
+<body>
+
+  
+
+  <section id="historia" data-aos="fade-up">
+    <h2 class="titulo-secao">Nossa História</h2>
+    <div class="historia-container">
+      <div class="historia-texto">
+        <p>
+          A <span class="highlight">Fest Eventos</span> nasceu de um <span class="highlight">sonho</span> de transformar 
+          <span class="highlight">viagens</span> em memórias inesquecíveis. Fundada por um grupo de amigos apaixonados por explorar o mundo, 
+          a empresa começou organizando <span class="highlight">excursões</span> escolares e <span class="highlight">eventos</span> culturais. 
+          Com o tempo, <span class="highlight">conquistou</span> corações e destinos.
+        </p>
+        <p>
+          Seja um passeio no <span class="highlight">Porto Tigre</span>, uma trilha <span class="highlight">nas</span> Cataratas do Iguaçu ou um jantar de casamento, 
+          a Fest Eventos cuida de cada detalhe com <span class="highlight">carinho</span> e profissionalismo.
+        </p>
+        <p>
+          Hoje, a <span class="highlight">Fest Eventos</span> não vende apenas pacotes de viagem — ela realiza <span class="highlight">sonhos</span> e cria experiências 
+          <span class="highlight">que</span> duram para sempre.
+        </p>
+      </div>
+      <div class="historia-imagem">
+        <img src="834a5225-bdd0-43c2-8fc2-415e5f120709 (1).png" alt="Escritório Fest Eventos" />
+        <div class="legenda">ESCRITÓRIO DA FEST EVENTOS EM NOVA LONDRINA</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <div id="missao" data-aos="fade-up" class="missao-visao-valores">
+    <h2>Missão</h2>
+    <p>
+      Proporcionar experiências únicas por meio da organização de eventos e viagens, com qualidade,
+      responsabilidade e foco na satisfação do cliente.
+    </p>
+    <div class="mvv-container">
+      <div class="mvv-box">
+        <h2>Visão</h2>
+        <p>
+          Ser referência regional no setor de eventos e turismo, reconhecida pela inovação, confiança e excelência nos serviços prestados.
+        </p>
+      </div>
+      <div class="mvv-box">
+        <h2>Valores</h2>
+        <ul>
+          <li>Comprometimento</li>
+          <li>Criatividade</li>
+          <li>Ética</li>
+          <li>Qualidade</li>
+          <li>Atendimento personalizado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>
